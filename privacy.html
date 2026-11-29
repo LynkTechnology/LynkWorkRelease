@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隐私说明 — 灵可 LynkWork</title>
+<meta name="description" content="灵可 LynkWork 客户端本地加密存储策略与官网静态展示隐私说明。">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="icon" href="assets/client/lynkwork-icon-128.png" type="image/png">
+<meta name="theme-color" content="#0a0d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<style>
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-text: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+}
+.doc-wrap { max-width: 72ch; display: grid; gap: var(--s-6); padding-top: var(--s-4); }
+.doc-wrap h1 { font-size: var(--t-h2); margin: 0; }
+.doc-wrap h2 { font-size: var(--t-h3); margin: var(--s-4) 0 0; }
+.doc-wrap p, .doc-wrap li { color: var(--muted); line-height: 1.7; }
+.doc-wrap ul { display: grid; gap: var(--s-2); padding-left: 1.2em; margin: 0; }
+.doc-section { height: auto !important; min-height: 100svh; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳至正文</a>
+    <a class="nav__logo" href="index.html"><img src="assets/client/lynkwork-icon-128.png" alt="" width="24" height="24" style="border-radius:6px">灵可</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="index.html#memory">内存实测</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#layouts">双布局</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#features">本地加密</a></div>
+      <div class="nav__item"><a class="nav__link" href="terms.html">使用条款</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#download">下载灵可</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section doc-section" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="doc-wrap">
+        <h1 id="privacy-h">灵可 LynkWork 隐私说明</h1>
+        <p>更新日期：2026&nbsp;年&nbsp;11&nbsp;月。本说明涵盖灵可（LynkWork）本官网页面以及客户端的本地数据存储原则。</p>
+
+        <h2>1. 本官方网站的隐私原则</h2>
+        <p>本页面为纯静态产品介绍页，不植入第三方统计追踪脚本，不向第三方收集或出售浏览行为数据。</p>
+
+        <h2>2. 客户端本地数据与加密存储</h2>
+        <ul>
+          <li>会话凭证与聊天历史均保存在用户本机的私密应用目录中，不会上传至任何第三方云端存储服务。</li>
+          <li>本地存储的会话与聊天记录默认启用高强度本地加密保护，由本机安全机制独立管理密钥，确保数据仅在本设备可读。</li>
+          <li>客户端采用严格的本机目录与文件访问权限控制；下载的附件会按账号与日期有序缓存在本机应用缓存目录中，便于离线查看与清理。</li>
+        </ul>
+
+        <h2>3. 网络通信与诊断日志</h2>
+        <ul>
+          <li>客户端直接与所选企业租户（Sky、Co 或 Meet）的既有服务端通信，不经过无关第三方中转。</li>
+          <li>诊断日志仅在用户主动触发「上传诊断日志」时发送至当前对应的企业服务；检查更新仅获取最新版本摘要，不附带聊天内容。</li>
+        </ul>
+
+        <p><a class="link" href="index.html">返回灵可官网首页</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

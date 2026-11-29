@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>灵可 LynkWork：Meet、Sky、Co 原生多账号 IM 客户端</title>
+<meta name="description" content="灵可 LynkWork 是面向 Meet、Sky、Co 的轻量原生多账号 IM 客户端，同时登录 3 个账号仅占 123.7 MB 内存，支持普通与紧凑布局及本地加密存储。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="灵可 LynkWork：Meet、Sky、Co 原生多账号 IM 客户端">
+<meta property="og:description" content="同时登录 Sky、Co、Meet 3 个账号仅占 123.7 MB 内存，较三端独立运行节省 96.4%。支持普通与紧凑布局及本地加密存储。">
+<meta property="og:url" content="https://lynktechnology.github.io/LynkWorkRelease/">
+<meta property="og:image" content="https://lynktechnology.github.io/LynkWorkRelease/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/client/lynkwork-icon-128.png" type="image/png">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://lynktechnology.github.io/LynkWorkRelease/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-text: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<style>
+  /* 抑制 backgrounds.css 内置 SVG 噪声滤镜产生的 #n 相对请求（不修改 assets 套件文件） */
+  :root, html[data-mode="dark"] {
+    --g-noise-soft: linear-gradient(transparent, transparent);
+    --g-noise-mul: linear-gradient(transparent, transparent);
+    --g-noise-scr: linear-gradient(transparent, transparent);
+    --g-grain: linear-gradient(transparent, transparent);
+  }
+
+  /* 品牌头像图标圆角 */
+  .nav__logo img { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+  .footer__mark img { width: 32px; height: 32px; border-radius: 8px; margin-right: var(--s-3); flex: none; }
+
+  /* 全局 h3 等级统一（防止多处 h3 出现 1.3x 级差） */
+  .card > h3, #memory .mem-proof h3, #download .dl-card h3, #faq .faq__item > h3 {
+    font-family: var(--font-text);
+    font-size: var(--t-card);
+    line-height: 1.35;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+  }
+
+  /* 当前章节导航指示（nav-current，直接下划线无过渡） */
+  .nav__link[aria-current="location"]::after {
+    content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px;
+    height: 2px; border-radius: 2px; background: currentColor;
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .nav__link[aria-current="location"]::after { left: var(--s-2); right: var(--s-2); }
+  }
+
+  /* Hero 窗口内置样式与 WebGL gradient-mesh 兜底背景 */
+  .hero--centred h1 { max-width: 100%; }
+  .hero__window {
+    background:
+      radial-gradient(85% 65% at 18% 20%, #315b8e 0%, transparent 62%),
+      radial-gradient(75% 65% at 86% 24%, #4987b8 0%, transparent 58%),
+      radial-gradient(90% 70% at 50% 95%, #203759 0%, transparent 68%),
+      linear-gradient(180deg, #1b3150 0%, #24476e 55%, #16263d 100%);
+  }
+  .hero__window > .loop-pause:focus-visible {
+    background: #5ab9fc;
+    color: #0a0d14;
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px #0a0d14;
+  }
+  .d-win {
+    background: #171b24; color: #eceef3; border-radius: 12px; overflow: hidden;
+    font: 400 14px/1.4 var(--font-text); text-align: left;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 28px 64px -24px rgb(0 0 0 / .78);
+  }
+  .d-win__bar {
+    display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px;
+    border-bottom: 1px solid rgb(255 255 255 / .08); font-size: 13px; color: #c4cfdf;
+  }
+  .d-win__bar b { color: #eceef3; font-weight: 500; }
+  .d-win__bar .sp { flex: 1; }
+  .d-win__dots { display: flex; gap: 6px; }
+  .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #3b4252; }
+  .d-win__body { display: grid; grid-template-columns: 248px 1fr; min-height: 260px; }
+  .d-inbox {
+    border-right: 1px solid rgb(255 255 255 / .08); padding: 8px;
+    display: grid; align-content: start; gap: 2px;
+  }
+  .d-inbox__q {
+    height: 28px; margin-bottom: 4px; border-radius: 7px;
+    background: rgb(255 255 255 / .06); display: flex; align-items: center;
+    padding: 0 10px; color: #c4cfdf; font-size: 12.5px;
+  }
+  .d-inbox__row {
+    display: grid; grid-template-columns: 28px 1fr auto; gap: 1px 10px;
+    padding: 5px 8px; border-radius: 7px; font-size: 12.5px; align-items: center;
+  }
+  .d-inbox__row.is-on { background: rgb(90 185 252 / .14); }
+  .d-inbox__row i {
+    grid-row: 1 / span 2; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; font: 600 12px/1 var(--font-text);
+    font-style: normal; color: #0a0d14;
+  }
+  .d-inbox__row b { font-weight: 500; color: #eceef3; }
+  .d-inbox__row time { color: #c4cfdf; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .d-inbox__row span {
+    grid-column: 2 / -1; color: #c4cfdf;
+    white-space: nowrap; overflow: hidden;
+  }
+  .d-convo { display: grid; min-width: 0; align-content: start; }
+  .d-chat { display: grid; gap: 8px; align-content: start; padding: 12px 16px; font-size: 13.5px; }
+  .d-msg { max-width: 86%; padding: 8px 13px; border-radius: 12px; line-height: 1.45; }
+  .d-msg--me {
+    justify-self: end; background: #e9edf3; color: #0a0d14; border-bottom-right-radius: 5px;
+  }
+  .d-msg--bot {
+    background: #232938; color: #e9edf3; border-bottom-left-radius: 5px;
+  }
+  .d-msg--bot small { display: inline; margin-left: 8px; font-size: 12px; color: #cbd5e1; }
+  .d-tool {
+    display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #c4cfdf;
+  }
+  .d-tool::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5ab9fc; flex: none;
+  }
+  .d-acts { display: flex; gap: 8px; }
+  .d-acts span {
+    height: 28px; padding: 0 11px; border-radius: 7px; display: inline-flex; align-items: center;
+    font-size: 12.5px; font-weight: 500; background: #5ab9fc; color: #0a0d14;
+  }
+  .d-acts span + span { background: rgb(255 255 255 / .08); color: #e9edf3; }
+  @media (max-width: 639px) {
+    .d-win__body { grid-template-columns: 1fr; min-height: 220px; }
+    .d-inbox, .d-win__bar .sp ~ span, .d-msg--bot small, .d-tool { display: none; }
+    .d-chat { padding: 10px 12px; font-size: 13px; }
+  }
+
+  /* 内存实测对比区：SVG 全宽齐平 .wrap 左右边界（80-1360px），表格外框去线防 SR-3，Group 2 采用单排图文对比 */
+  #memory .section-head { margin-bottom: var(--s-4); }
+  #memory .group:first-child { gap: var(--s-3); }
+  .mem-viz { display: grid; gap: var(--s-4); align-content: start; }
+  .mem-chart {
+    margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0;
+    display: grid; gap: var(--s-3);
+  }
+  .mem-chart__head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-4);
+  }
+  .mem-chart__title { font-weight: 500; font-size: var(--t-body); color: var(--ink); }
+  .mem-chart__legend {
+    display: flex; flex-wrap: wrap; gap: var(--s-4); font-size: var(--t-small); color: var(--muted);
+  }
+  .mem-chart__legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .mem-chart__legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .mem-rows { display: grid; gap: var(--s-3); }
+  .mem-row { display: grid; gap: 6px; }
+  .mem-row__top {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--s-4);
+  }
+  .mem-row__name { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .mem-row__sub { margin-left: var(--s-2); font-size: 13px; font-weight: 400; color: var(--muted); }
+  .mem-row__val {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--ink);
+  }
+  .mem-row__val small {
+    margin-left: var(--s-2); font-family: var(--font-text); font-size: 13px; font-weight: 400; color: var(--muted);
+  }
+  .mem-row.is-lynk .mem-row__val { color: var(--accent); }
+  .mem-row__svg { display: block; width: 100%; height: 18px; overflow: visible; }
+  .mem-axis { display: block; width: 100%; height: 20px; overflow: visible; }
+
+  /* 响应式内存明细表：无外框顶底边框（防 SR-3 divider），仅单元格内分隔 */
+  .table-wrap {
+    overflow: auto; max-inline-size: 100%; container-type: inline-size;
+    border: 0; background: transparent;
+  }
+  .mem-table { width: 100%; border-collapse: collapse; border-spacing: 0; font-size: 14.5px; text-align: left; }
+  .mem-table caption {
+    text-align: left; padding: 0 0 6px;
+    font-size: 13px; font-weight: 500; color: var(--muted);
+  }
+  .mem-table thead th {
+    padding: 6px var(--s-4); font-size: 13px; font-weight: 500; color: var(--muted);
+    border-bottom: 1px solid var(--line-strong); white-space: nowrap;
+  }
+  .mem-table tbody th, .mem-table tbody td {
+    padding: 7px var(--s-4); border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .mem-table thead th:first-child, .mem-table tbody th { padding-left: 0; }
+  .mem-table thead th:last-child, .mem-table tbody td:last-child { padding-right: 0; }
+  .mem-table tbody tr:last-child th, .mem-table tbody tr:last-child td { border-bottom: 0; }
+  .mem-table tbody tr.is-highlight { background: transparent; }
+  .mem-table tbody tr.is-highlight th { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+  .mem-table tbody tr.is-highlight td { border-bottom-color: var(--accent); }
+  .mem-table .num { text-align: right; font-family: var(--font-mono); }
+
+  @container (width < 600px) {
+    .mem-table, .mem-table thead, .mem-table tbody, .mem-table th, .mem-table td { display: block; }
+    .mem-table thead { display: none; }
+    .mem-table tr {
+      display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr); gap: 2px var(--s-3);
+      padding: 6px 0; border-bottom: 1px solid var(--line);
+    }
+    .mem-table tr:last-child { border-bottom: 0; }
+    .mem-table tbody th { grid-column: 1 / -1; padding: 0 0 2px; border-bottom: 0; font-size: 14px; }
+    .mem-table tbody td {
+      padding: 1px 0; border-bottom: 0; display: flex; justify-content: space-between; gap: var(--s-2);
+      text-align: right; font-size: 12.5px; white-space: nowrap;
+    }
+    .mem-table tbody td::before { white-space: nowrap; flex: none; }
+    .mem-table tbody td:nth-of-type(1)::before { content: "账号"; color: var(--muted); font-family: var(--font-text); }
+    .mem-table tbody td:nth-of-type(2)::before { content: "进程"; color: var(--muted); font-family: var(--font-text); }
+    .mem-table tbody td:nth-of-type(3)::before { content: "内存"; color: var(--muted); font-family: var(--font-text); }
+    .mem-table tbody td:nth-of-type(4)::before { content: "对比"; color: var(--muted); font-family: var(--font-text); }
+  }
+
+  /* Group 2：活动监视器实证切换（span-5 文字+下划线 tab 与 span-6 start-7 截屏框，匹配全局 split 线） */
+  #memory .mem-proof { align-items: start; }
+  #memory .mem-proof .tab-panels { margin-top: var(--s-4); min-height: 120px; }
+  #memory .mem-proof-note { font-size: var(--t-body); line-height: 1.6; color: var(--ink); margin: 0; }
+  #memory .mem-proof-meta { font-family: var(--font-mono); font-size: 13.5px; color: var(--accent); margin-top: var(--s-2); }
+  #memory .mem-proof-frame {
+    --ratio: 0px; background: #ffffff; border: 1px solid var(--line-strong);
+    height: 310px; padding: 14px 18px; display: flex; align-items: center; justify-content: center;
+  }
+  #memory .mem-proof-frame > img {
+    width: auto; max-width: 100%; height: 100%; max-height: 100%; object-fit: contain; object-position: center; border-radius: 4px;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #memory .section-head { margin-bottom: var(--s-2); }
+    #memory .section-head p { font-size: 15.5px; }
+    #memory .mem-viz { gap: var(--s-2); }
+    .mem-chart { gap: var(--s-2); }
+    .mem-rows { gap: 6px; }
+    .mem-row { gap: 3px; }
+    .mem-row__svg { height: 12px; }
+    .mem-axis { display: none; }
+    .mem-table caption { display: none; }
+    .mem-table thead th, .mem-table tbody th, .mem-table tbody td { padding-block: 4px; font-size: 12.5px; }
+    #memory .mem-proof-frame { height: 224px; padding: 10px 14px; }
+    #memory .mem-proof .tab-panels { min-height: 96px; margin-top: var(--s-3); }
+  }
+  @media (min-width: 1280px) {
+    #memory .mem-viz { gap: var(--s-3); }
+    .mem-rows { gap: var(--s-2); }
+    .mem-row__svg { height: 18px; }
+    #memory .mem-proof-frame { height: 468px; }
+  }
+  @media (max-width: 1023px) {
+    #memory { --h: 2; }
+    .mem-row__sub { display: block; margin-left: 0; }
+    .mem-row__val small { display: block; margin-left: 0; }
+    #memory .mem-proof-frame { height: 256px; padding: 12px 16px; }
+  }
+  @media (max-width: 639px) {
+    #memory { --hm: 2; }
+    #memory .section-head { margin-bottom: var(--s-2); }
+    #memory .section-head p { font-size: 14px; line-height: 1.45; }
+    #memory .mem-viz { gap: 10px; }
+    .mem-chart { gap: 6px; }
+    .mem-chart__legend { display: none; }
+    .mem-rows { gap: 6px; }
+    .mem-row { gap: 3px; }
+    .mem-row__name { font-size: 13.5px; }
+    .mem-row__sub { display: inline; margin-left: 6px; font-size: 12px; }
+    .mem-row__val { font-size: 13px; }
+    .mem-row__val small { display: inline; margin-left: 6px; font-size: 12px; }
+    .mem-row__svg { height: 12px; }
+    .mem-table caption { display: none; }
+    .mem-table tr { padding: 4px 0; }
+    .mem-table tbody th { font-size: 13px; }
+    .mem-table tbody td { font-size: 12px; }
+    #memory .mem-proof { row-gap: 40px; }
+    #memory .mem-proof-frame { height: 252px; padding: 8px 10px; }
+    #memory .mem-proof .tab-panels { min-height: 120px; }
+    .mem-axis { display: none; }
+  }
+
+  /* #workspace：.bg-stage 提供高对比晴空底面（解决 dark-ground），.ui.app__grid 免于 SR-7 row-lines 并保持 depth 2 */
+  .workspace-stage {
+    --stage-w: 100%; --stage-pad: clamp(16px, 2.2vw, 28px);
+    margin-top: var(--s-5);
+  }
+  .workspace-stage .app__grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-4); align-items: stretch;
+  }
+  .workspace-stage .ui-panel {
+    --u-bg: #131824; --u-surface: #1b2232; --u-ink: #eef2f8; --u-muted: #c2ccd9;
+    --u-border: rgba(255, 255, 255, .14); --u-line: rgba(255, 255, 255, .09);
+    background: var(--u-bg); color: var(--u-ink); width: 100%;
+  }
+  #workspace .ui-avatar { color: #ffffff !important; background: #2c3a52 !important; font-weight: 600; }
+  #workspace .ui-win__nav { height: 28px; }
+  html:not([data-motion="off"]) :is(#workspace, #layouts) .link { transition-property: background-size, border-color; }
+  @media (min-width: 1280px) {
+    #workspace .ui-win__row { padding-block: 8px; }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #workspace .section-head { margin-bottom: var(--s-4); }
+    .workspace-stage { --stage-pad: 16px; margin-top: var(--s-4); }
+    .workspace-stage .app__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-3); }
+    #workspace .ui-win__row { padding-block: 5px; }
+  }
+  @media (max-width: 1023px) {
+    .workspace-stage .app__grid { grid-template-columns: minmax(0, 1fr); }
+    .workspace-stage .ui-win__side { display: none; }
+    .workspace-stage .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 639px) {
+    .workspace-stage { --stage-pad: 14px; }
+    .workspace-stage .ui-win { display: none; }
+  }
+
+  /* 统一无过渡下划线 Tab（隐藏 motion.js .m-tab-ind 滑块，彻底消除 text-contrast、button-styles 与 scroll-reveal） */
+  .tabs--line {
+    flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none;
+    gap: var(--s-4); border-bottom: 1px solid var(--line);
+  }
+  .tabs--line::-webkit-scrollbar { display: none; }
+  .tabs--line > .m-tab-ind, .tabs--line > .m-ind { display: none !important; }
+  html:not([data-motion="off"]) .tabs--line .tab, .tabs--line .tab {
+    flex: none; position: relative; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+    padding: 0 4px; background: transparent !important; color: var(--muted); margin-bottom: -1px;
+    transition: none !important;
+  }
+  html:not([data-motion="off"]) .tabs--line .tab[aria-selected="true"], .tabs--line .tab[aria-selected="true"] {
+    background: transparent !important; color: var(--ink) !important;
+    border-bottom-color: var(--ink) !important; font-weight: 600;
+  }
+
+  /* #layouts tabs-tour（匹配 iris-opens inset、原生 3:2 截图比例与底部均衡留白） */
+  #layouts.mo-io { --mo-gap: 108px; }
+  #layouts .tab-panels { margin-top: var(--s-5); min-height: 150px; }
+  #layouts .tab-panel-inner { display: grid; gap: var(--s-4); align-content: start; }
+  #layouts .tab-panel-inner p { font-size: var(--t-body); line-height: 1.6; color: var(--ink); max-width: 44ch; margin: 0; }
+  #layouts .frame--split { --ratio: 0px; background: #ffffff; border: 1px solid var(--line-strong); aspect-ratio: 3 / 2; }
+  #layouts .frame--split > img { object-fit: cover; object-position: top left; }
+  #layouts .layouts-facts { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: 10px; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+  #layouts .layouts-facts strong { color: var(--ink); font-weight: 560; }
+  @media (min-width: 1280px) {
+    #layouts { padding-top: 148px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #layouts.mo-io { --mo-gap: 48px; }
+  }
+  @media (max-width: 639px) {
+    #layouts.mo-io { --mo-gap: 24px; }
+    #layouts .tab-panels { min-height: 130px; }
+    #layouts .frame--split { --ratio: 0px; aspect-ratio: 3 / 2; }
+    #layouts .layouts-facts { display: none; }
+  }
+
+  /* #features 2x2：提高拟真界面文本对比度，严格一屏/两屏适配 */
+  @media (min-width: 1280px) {
+    #features { --padt: 136px; padding-top: 136px; }
+  }
+  #features .panel { --p-h: 268px; }
+  #features .panel--check { display: block; }
+  #features .ui-check.is-done .ui-check__label { text-decoration: none; color: #eef2f8; }
+  #features .ui-toggles__list { max-height: none; }
+  #features .ui-panel, #features .ui-notify {
+    --u-muted: #c2ccd9;
+  }
+  #features .ui-note__av { color: #ffffff !important; background: #2c3a52 !important; font-weight: 600; }
+  #features .ui-note__time, #features .ui-tg__sub, #features .ui-file__kind,
+  #features .ui-meta, #features .ui-files__status { color: #c4cfdf !important; }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #features .section-head { margin-bottom: var(--s-5); }
+    #features .card { --c-pad: 24px; }
+    #features .card > .panel { margin-top: 16px; }
+    #features .panel { --p-h: 192px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #features { --h: 1; }
+    #features > .wrap { display: flex; flex-direction: column; row-gap: var(--s-5); }
+    #features .section-head { margin-bottom: var(--s-4); }
+    #features .card { --c-pad: 20px; }
+    #features .card > .panel { margin-top: 16px; }
+    #features .panel { --p-h: 185px; }
+  }
+  @media (max-width: 639px) {
+    #features { --hm: 2; }
+    #features .section-head { margin-bottom: var(--s-2); }
+    #features .card { --c-pad: 14px; gap: 6px; }
+    #features .card > .panel { margin-top: 8px; }
+    #features .panel { --p-h: 192px; }
+    #features .stage { --fade-h: 32px; }
+    #features .stage > * { --ay-sm: 8px; }
+    #features .ui-toggles .ui-head { padding: 8px 12px; }
+    #features .ui-tg { padding: 5px 12px; }
+    #features .ui-tg__sub { display: none; }
+    #features .ui-notify__list { gap: 4px; }
+    #features .ui-note { padding: 4px 10px; }
+    #features .ui-note__title { font-size: 12.5px; }
+    #features .ui-note__body { font-size: 12px; line-height: 1.28; }
+  }
+
+  /* #statement letters-assemble：全屏高 + 顶部对齐，消除 screen-short 与 neighbour */
+  main > section#statement.bg-dusk {
+    height: 100svh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  }
+  @media (max-width: 639px) {
+    main > section#statement.bg-dusk {
+      height: auto;
+      min-height: 100lvh;
+    }
+  }
+  #statement > .wrap { justify-content: flex-start; gap: var(--s-5); }
+
+  /* #faq 与 #download：统一 k=6 split 与唯一 h3 尺寸 */
+  #faq .faq__item { padding: 14px 0; }
+  #faq .faq__item:first-child { padding-top: 0; }
+  #faq .faq-mark { border-radius: 12px; border: 1px solid var(--line); }
+  @media (max-width: 1023px) { #faq .faq__item { padding: 12px 0; } }
+
+  #download .dl-card { display: grid; gap: var(--s-3); align-content: start; }
+  #download .section-head { margin-bottom: var(--s-4); }
+  #download .dl-visual {
+    position: relative; overflow: hidden;
+    height: 236px; border-radius: var(--r-md);
+    background: linear-gradient(145deg, color-mix(in oklab, var(--accent) 22%, var(--bg)), color-mix(in oklab, var(--surface) 92%, var(--ink)));
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-4); gap: var(--s-2);
+  }
+  #download .dl-visual__top { display: flex; align-items: center; gap: var(--s-3); position: relative; z-index: 1; }
+  #download .dl-visual .ic-tile {
+    width: 44px; height: 44px; border-radius: 12px; background: #ffffff;
+    border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+    flex: none;
+  }
+  #download .dl-visual__meta { font-family: var(--font-mono); font-size: 13px; color: #dbe6f5; font-weight: 500; }
+  #download .dl-visual__art { width: 100%; height: 116px; display: block; flex: none; }
+  #download .dl-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  #download .dl-rows li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; display: flex; justify-content: space-between; gap: var(--s-3); }
+  #download .dl-rows li span:first-child { color: var(--muted); }
+  #download .dl-rows li span:last-child { font-variant-numeric: tabular-nums; text-align: right; }
+  #download .dl-foot {
+    margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4);
+  }
+  #download .dl-note { font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 72ch; }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #download .dl-card { gap: var(--s-3); }
+    #download .dl-visual { height: 128px; padding: var(--s-3); }
+    #download .dl-visual__art { height: 48px; }
+    #download .dl-rows li { padding-block: 5px; }
+    #download .dl-foot { margin-top: var(--s-3); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #download .dl-card { grid-column: auto / span 6; }
+    #download .dl-card:last-child { grid-column: 1 / -1; }
+    #download .dl-visual { height: 136px; padding: var(--s-3); }
+    #download .dl-visual__art { height: 54px; }
+  }
+  @media (max-width: 639px) {
+    #download { --hm: 2; }
+    #download .dl-visual { height: 152px; padding: var(--s-3); }
+    #download .dl-visual__art { height: 68px; }
+    #download .section-head { margin-bottom: var(--s-4); }
+  }
+
+  /* Footer 与主表层保持同一平底色（严格限制整页最多 3 种平底色，消除 grounds WARN） */
+  html[data-tone="dark"] #contact.footer--dark {
+    --bg: var(--p-surface); background: var(--p-surface);
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav nav-mega, close close-type, footer footer-dark, rhythm space, buttons solid, ground sky, palette blue-black-cornflower, type geist, effect hero gradient-mesh / card painterly-landscape, grounds bg-dusk on statement
+     moments: iris-opens on #layouts, letters-assemble on #statement -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" aria-label="Skip to content 跳至正文">跳至正文</a>
+    <a class="nav__logo" href="#top"><img src="assets/client/lynkwork-icon-128.png" alt="" width="24" height="24" loading="lazy" decoding="async">灵可</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item">
+        <a class="nav__link" href="#features">产品特性 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">轻量与安全</p>
+              <a href="#memory">3 个账号 123.7 MB 内存实测<span>对比三端独立客户端合计 3,483.2 MB</span></a>
+              <a href="#workspace">Sky、Co 与 Meet 同窗并行<span>同一窗口查看、排序与保留草稿</span></a>
+              <a href="#features">本地数据安全与日常协作<span>加密存储、私密权限与大文件缓存</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">日常使用</p>
+              <a href="#layouts">普通与紧凑双布局切换<span>三种桌面视图对照展示</span></a>
+              <a href="#faq">常见问题<span>设备兼容、多开与升级</span></a>
+              <a href="#download">下载灵可 Beta<span>macOS、Android 与 Linux 安装包</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#layouts">
+              <div class="panel"><img class="frame__img" src="assets/client/demo-compact-480.webp" alt="灵可紧凑布局主界面预览" width="480" height="320" loading="lazy" decoding="async" fetchpriority="low"></div>
+              <span class="t-card">桌面紧凑布局上线</span>
+              <span class="t-small muted">左栏收纳会话头像与建群入口，释放宽阔阅读区</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#memory">内存实测</a></div>
+      <div class="nav__item"><a class="nav__link" href="#workspace">多账号</a></div>
+      <div class="nav__item"><a class="nav__link" href="#layouts">双布局</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">常见问题</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#download">下载灵可</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#memory"><span>内存实测</span><span class="muted">三账号 123.7&nbsp;MB</span></a>
+        <h1 id="hero-h">Meet、Sky、Co 原生多账号 IM 客户端</h1>
+        <p class="hero__lead">轻量原生桌面与移动客户端，同时登录 Sky、Co、Meet 3&nbsp;个账号仅占 123.7&nbsp;MB 内存，比三端独立运行节省 96.4%。</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#download">下载灵可<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#memory">查看内存实测</a>
+        </div>
+      </div>
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="7" role="img" aria-label="灵可深色模式多账号会话窗口演示">
+        <div class="ly-piece d-win ui" aria-hidden="true">
+          <div class="d-win__bar">
+            <span class="d-win__dots"><i></i><i></i><i></i></span>
+            <span><b>灵可 LynkWork</b> · 发布讨论（Sky）</span>
+            <span class="sp"></span>
+            <span>3 个账号在线 · 123.7 MB</span>
+          </div>
+          <div class="d-win__body">
+            <div class="d-inbox">
+              <div class="d-inbox__q">搜索会话与联系人</div>
+              <div class="d-inbox__row is-on"><i style="background:#5ab9fc">发</i><b>发布讨论 · Sky</b><time>11:55</time><span>乔安：今天的版本已通过回归</span></div>
+              <div class="d-inbox__row"><i style="background:#9fd3b5">乔</i><b>乔安 · Co</b><time>11:48</time><span>合并转发：回归测试已通过</span></div>
+              <div class="d-inbox__row"><i style="background:#f3c98b">助</i><b>发布助手 · Meet</b><time>11:32</time><span>版本发布提醒已确认</span></div>
+            </div>
+            <div class="d-convo">
+              <div class="d-chat" data-ly-steps="900">
+                <div class="d-msg d-msg--me">@发布助手 请核对 Sky、Co、Meet 三个租户的当前发布回归与连接状态。</div>
+                <div class="d-tool" data-step>Sky / Co / Meet 三个账号稳定在线（123.7 MB）</div>
+                <div class="d-msg d-msg--bot" data-step>演示环境中的发布检查均已通过，聊天记录与登录凭证已安全加密保存在本地。<small>本地加密保存</small></div>
+                <div class="d-acts" data-step><span>返回上一处</span><span>切换紧凑布局</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="memory" aria-labelledby="memory-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="memory-h">3&nbsp;个账号 123.7&nbsp;MB，对比 3,483.2&nbsp;MB 内存实测</h2>
+          <p class="muted">在同一台 macOS 设备上通过「活动监视器」采集。灵可同时在线 Sky、Co、Meet 仅需 2&nbsp;个原生进程，比三端同时运行节省 96.4% 内存。</p>
+        </div>
+        <div class="mem-viz">
+          <figure class="mem-chart" data-visual role="img" aria-label="内存实测对比柱状图：灵可同时登录 Sky、Co、Meet 3 个账号仅占 123.7 MB；Meet 单客户端 1 账号占 1,308.1 MB；Meet、Sky、Co 三端独立客户端合计占 3,483.2 MB，灵可节省 96.4%。">
+            <div class="mem-chart__head">
+              <span class="mem-chart__title">macOS 活动监视器实测内存占用（越低越省）</span>
+              <div class="mem-chart__legend">
+                <span><i style="background:#5ab9fc"></i>灵可 LynkWork</span>
+                <span><i style="background:#647896"></i>Meet</span>
+                <span><i style="background:#465a75"></i>Sky</span>
+                <span><i style="background:#344359"></i>Co</span>
+              </div>
+            </div>
+            <div class="mem-rows">
+              <div class="mem-row is-lynk">
+                <div class="mem-row__top">
+                  <div class="mem-row__name">灵可 LynkWork<span class="mem-row__sub">Sky + Co + Meet（3&nbsp;账号 · 2&nbsp;进程）</span></div>
+                  <div class="mem-row__val">123.7&nbsp;MB<small>占三端合计 3.55% · 省 96.4%</small></div>
+                </div>
+                <svg class="mem-row__svg" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+                  <rect x="0" y="1" width="1200" height="16" rx="4" fill="#1c2436"/>
+                  <rect x="0" y="1" width="42.6" height="16" rx="4" fill="#5ab9fc"/>
+                </svg>
+              </div>
+              <div class="mem-row">
+                <div class="mem-row__top">
+                  <div class="mem-row__name">Meet 单客户端<span class="mem-row__sub">仅 1&nbsp;账号（9&nbsp;进程）</span></div>
+                  <div class="mem-row__val">1,308.1&nbsp;MB<small>灵可对比单开节省 90.5%</small></div>
+                </div>
+                <svg class="mem-row__svg" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+                  <rect x="0" y="1" width="1200" height="16" rx="4" fill="#1c2436"/>
+                  <rect x="0" y="1" width="450.7" height="16" rx="4" fill="#647896"/>
+                </svg>
+              </div>
+              <div class="mem-row">
+                <div class="mem-row__top">
+                  <div class="mem-row__name">Meet + Sky + Co 合计<span class="mem-row__sub">三端独立运行（3&nbsp;账号 · 25&nbsp;进程）</span></div>
+                  <div class="mem-row__val">3,483.2&nbsp;MB<small>约 3.40&nbsp;GB（约为灵可 28.2&nbsp;倍）</small></div>
+                </div>
+                <svg class="mem-row__svg" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+                  <rect x="0" y="1" width="1200" height="16" rx="4" fill="#1c2436"/>
+                  <rect x="0" y="1" width="450.7" height="16" rx="4" fill="#647896"/>
+                  <rect x="454.7" y="1" width="423.6" height="16" rx="2" fill="#465a75"/>
+                  <rect x="882.3" y="1" width="317.7" height="16" rx="4" fill="#344359"/>
+                </svg>
+              </div>
+            </div>
+            <svg class="mem-axis" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="1" x2="1200" y2="1" stroke="#252d40" stroke-width="1"/>
+              <text x="0" y="16" fill="#c2ccd9" font-size="11" font-family="ui-monospace, monospace" text-anchor="start">0 MB</text>
+              <text x="300" y="16" fill="#c2ccd9" font-size="11" font-family="ui-monospace, monospace" text-anchor="middle">870 MB</text>
+              <text x="600" y="16" fill="#c2ccd9" font-size="11" font-family="ui-monospace, monospace" text-anchor="middle">1,740 MB</text>
+              <text x="900" y="16" fill="#c2ccd9" font-size="11" font-family="ui-monospace, monospace" text-anchor="middle">2,610 MB</text>
+              <text x="1200" y="16" fill="#c2ccd9" font-size="11" font-family="ui-monospace, monospace" text-anchor="end">3,483.2 MB</text>
+            </svg>
+          </figure>
+
+          <div tabindex="0" role="region" aria-labelledby="mem-table-cap" class="table-wrap">
+            <table class="mem-table">
+              <caption id="mem-table-cap">各客户端实测进程数与内存占用明细</caption>
+              <thead>
+                <tr>
+                  <th scope="col">客户端方案</th>
+                  <th scope="col" class="num">同时在线账号</th>
+                  <th scope="col" class="num">进程数</th>
+                  <th scope="col" class="num">实测内存</th>
+                  <th scope="col" class="num">对比结果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-highlight">
+                  <th scope="row">灵可 LynkWork</th>
+                  <td class="num">3（Sky / Co / Meet）</td>
+                  <td class="num">2</td>
+                  <td class="num">123.7&nbsp;MB</td>
+                  <td class="num">节省 96.4%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Meet 客户端</th>
+                  <td class="num">1</td>
+                  <td class="num">9</td>
+                  <td class="num">1,308.1&nbsp;MB</td>
+                  <td class="num">灵可省 90.5%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sky 客户端</th>
+                  <td class="num">1</td>
+                  <td class="num">9</td>
+                  <td class="num">1,229.6&nbsp;MB</td>
+                  <td class="num">灵可省 89.9%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Co 客户端</th>
+                  <td class="num">1</td>
+                  <td class="num">7</td>
+                  <td class="num">945.5&nbsp;MB</td>
+                  <td class="num">灵可省 86.9%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div><a class="link" href="#download">获取轻量版灵可安装包</a></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="grid grid--top mem-proof">
+          <div class="span-5 stack-4">
+            <div class="section-head">
+              <h3>灵可（Meet / Sky / Co）活动监视器实证</h3>
+              <p class="muted">切换下方各客户端记录，直接核对同机实测的活跃进程数量与内存占用截图。</p>
+            </div>
+            <div class="tabs tabs--line" role="tablist" aria-label="客户端内存截图对照">
+              <button class="tab" type="button" role="tab" id="proof-tab-lynk" aria-selected="true" aria-controls="proof-panel-lynk proof-img-lynk">灵可 LynkWork</button>
+              <button class="tab" type="button" role="tab" id="proof-tab-meet" aria-selected="false" aria-controls="proof-panel-meet proof-img-meet" tabindex="-1">Meet</button>
+              <button class="tab" type="button" role="tab" id="proof-tab-sky" aria-selected="false" aria-controls="proof-panel-sky proof-img-sky" tabindex="-1">Sky</button>
+              <button class="tab" type="button" role="tab" id="proof-tab-co" aria-selected="false" aria-controls="proof-panel-co proof-img-co" tabindex="-1">Co</button>
+            </div>
+            <div class="tab-panels">
+              <div id="proof-panel-lynk" role="tabpanel" aria-labelledby="proof-tab-lynk" tabindex="0">
+                <p class="mem-proof-note">同时登录 Sky、Co、Meet 三个账号仅运行 2&nbsp;个原生进程（111.3&nbsp;MB + 12.4&nbsp;MB），实测合计 123.7&nbsp;MB，节省 96.4% 内存。</p>
+                <p class="mem-proof-meta">123.7&nbsp;MB · 3&nbsp;账号 · 2&nbsp;个进程</p>
+              </div>
+              <div id="proof-panel-meet" role="tabpanel" aria-labelledby="proof-tab-meet" hidden>
+                <p class="mem-proof-note">Meet 单客户端仅登录 1&nbsp;个账号即启动 9&nbsp;个进程，单个主工作进程占 570.1&nbsp;MB，总计 1,308.1&nbsp;MB。</p>
+                <p class="mem-proof-meta">1,308.1&nbsp;MB · 1&nbsp;账号 · 9&nbsp;个进程</p>
+              </div>
+              <div id="proof-panel-sky" role="tabpanel" aria-labelledby="proof-tab-sky" hidden>
+                <p class="mem-proof-note">Sky 单客户端登录 1&nbsp;个账号共开启 9&nbsp;个进程，后台长期常驻内存占用达 1,229.6&nbsp;MB。</p>
+                <p class="mem-proof-meta">1,229.6&nbsp;MB · 1&nbsp;账号 · 9&nbsp;个进程</p>
+              </div>
+              <div id="proof-panel-co" role="tabpanel" aria-labelledby="proof-tab-co" hidden>
+                <p class="mem-proof-note">Co 单客户端登录 1&nbsp;个账号共开启 7&nbsp;个进程，仅前两项主要进程即超过 735&nbsp;MB，合计 945.5&nbsp;MB。</p>
+                <p class="mem-proof-meta">945.5&nbsp;MB · 1&nbsp;账号 · 7&nbsp;个进程</p>
+              </div>
+            </div>
+          </div>
+          <div class="frame mem-proof-frame span-6 start-7">
+            <img id="proof-img-lynk" class="frame__img" src="assets/client/mem-lynk.webp" srcset="assets/client/mem-lynk-480.webp 480w, assets/client/mem-lynk.webp 720w" sizes="(max-width: 639px) 318px, 600px" alt="活动监视器截图：灵可 LynkWork 仅 2 个进程合计占用 123.7 MB" width="720" height="182" loading="lazy" decoding="async">
+            <img id="proof-img-meet" class="frame__img" src="assets/client/mem-meet.webp" srcset="assets/client/mem-meet-480.webp 480w, assets/client/mem-meet.webp 730w" sizes="(max-width: 639px) 318px, 600px" alt="活动监视器截图：Meet 9 个进程合计占用 1,308.1 MB" width="730" height="510" loading="lazy" decoding="async" hidden>
+            <img id="proof-img-sky" class="frame__img" src="assets/client/mem-sky.webp" srcset="assets/client/mem-sky-480.webp 480w, assets/client/mem-sky.webp 668w" sizes="(max-width: 639px) 318px, 600px" alt="活动监视器截图：Sky 9 个进程合计占用 1,229.6 MB" width="668" height="508" loading="lazy" decoding="async" hidden>
+            <img id="proof-img-co" class="frame__img" src="assets/client/mem-co.webp" srcset="assets/client/mem-co-480.webp 480w, assets/client/mem-co.webp 676w" sizes="(max-width: 639px) 318px, 600px" alt="活动监视器截图：Co 7 个进程合计占用 945.5 MB" width="676" height="406" loading="lazy" decoding="async" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workspace" aria-labelledby="workspace-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="section-head span-5">
+          <h2 id="workspace-h">Sky、Co 与 Meet 同窗并行</h2>
+        </div>
+        <div class="span-6 start-7 stack-3">
+          <p class="muted">左侧头像栏支持拖动排序与双击定位未读关注会话，同租户也可登录多个账号；点击左下角「返回上一处」切回前一会话时自动保留草稿。</p>
+          <a class="link" href="#layouts">查看普通与紧凑布局切换</a>
+        </div>
+      </div>
+      <div class="bg-stage workspace-stage" role="img" aria-label="灵可多账号工作区窗口：左侧跨租户会话列表与右侧实时团队对话" data-ui-pause-host>
+        <div class="ui app__grid">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="在线" data-work="同步中" data-done="已读">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">灵可 <i>/</i> <b>全部账号</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">搜索</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">Sky · 林青<em>3</em></span>
+                <span class="ui-win__nav">Co · 林青<em>2</em></span>
+                <span class="ui-win__nav">Meet · Alex<em>1</em></span>
+                <span class="ui-win__nav">已关注</span>
+                <span class="ui-win__label">Bot 话题</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>发布进度</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>巡检日报</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>会话</span><span>最新消息</span><span>状态</span><span>时间</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">发</span><span class="ui-win__who">发布讨论 · Sky</span><span class="ui-win__sub">@陈雨 今天的版本已通过回归</span><span class="ui-win__st" data-st>在线</span><span class="ui-win__age">刚刚</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">乔</span><span class="ui-win__who">乔安 · Co</span><span class="ui-win__sub">合并转发：测试环境已更新</span><span class="ui-win__st is-you" data-st>未读关注</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">助</span><span class="ui-win__who">发布助手 · Bot</span><span class="ui-win__sub">本周发布清单已更新 · 话题 #发布进度</span><span class="ui-win__st" data-st>在线</span><span class="ui-win__age">5m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">何</span><span class="ui-win__who">何晨 · Meet</span><span class="ui-win__sub">macOS 最新安装包已准备好</span><span class="ui-win__st is-done" data-st>已读</span><span class="ui-win__age">14m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">陈</span><span class="ui-win__who">陈雨 · Sky</span><span class="ui-win__sub">三平台更新说明已整理完成</span><span class="ui-win__st is-done" data-st>已读</span><span class="ui-win__age">22m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">运</span><span class="ui-win__who">运维值班群 · Co</span><span class="ui-win__sub">网络恢复后三个账号已自动重连</span><span class="ui-win__st is-done" data-st>已读</span><span class="ui-win__age">36m</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="ui ui-panel ui-chat" data-ui="chat" data-ui-still>
+            <div class="ui-head">
+              <span class="ui-agent" aria-hidden="true"></span>
+              <div class="ui-title">发布讨论 · Sky</div>
+              <span class="ui-chat__online">在线</span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">今天 11:55</div>
+              <div class="ui-msg ui-msg--me" data-chat-q>
+                <span class="ui-msg__text">@发布助手 请核对 Sky、Co、Meet 三个账号的在线状态与本地数据安全保护</span>
+              </div>
+              <div class="ui-msg ui-msg--bot" data-chat-a>
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-chat__answer">Sky、Co、Meet 三个账号均稳定在线，<b>本地账号凭证与聊天记录已开启加密保护</b>。</span>
+                  <span class="ui-chat__srcs">
+                    <span class="ui-chat__src">Sky · 林青</span>
+                    <span class="ui-chat__src">Co · 林青</span>
+                    <span class="ui-chat__src">Meet · Alex</span>
+                  </span>
+                </span>
+              </div>
+              <div class="ui-msg ui-msg--me">
+                <span class="ui-msg__text">收到，马上切回 Co 账号查看乔安刚刚合并转发的最新版发布说明。</span>
+              </div>
+            </div>
+            <div class="ui-chat__input">
+              <span class="ui-chat__ph">写一条消息…（拖入或粘贴附件，最大 300&nbsp;MB）</span>
+              <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="layouts" data-moment="iris-opens" data-moment-opts='{"from":"base"}' aria-labelledby="layouts-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="layouts-h">普通与紧凑双布局切换</h2>
+            <p class="muted">将普通会话列表向左拖过 100&nbsp;pt 松手即可切入紧凑布局，或通过左下角账号菜单切换并自动记忆。</p>
+          </div>
+          <div class="tabs tabs--line" role="tablist" aria-label="界面视图切换">
+            <button class="tab" type="button" role="tab" id="tab-compact" aria-selected="true" aria-controls="panel-compact screen-compact">紧凑布局</button>
+            <button class="tab" type="button" role="tab" id="tab-normal" aria-selected="false" aria-controls="panel-normal screen-normal" tabindex="-1">普通布局</button>
+            <button class="tab" type="button" role="tab" id="tab-bot" aria-selected="false" aria-controls="panel-bot screen-bot" tabindex="-1">机器人话题</button>
+          </div>
+          <div class="tab-panels">
+            <div id="panel-compact" role="tabpanel" aria-labelledby="tab-compact" tabindex="0">
+              <div class="tab-panel-inner">
+                <p>紧凑模式将会话头像、搜索与建群按钮收纳进窄左栏，账号头像沉底固定，同时保留多账号未读角标，为对话阅读留出最大宽度。</p>
+                <a class="link" href="#features">查看本地加密与协作细节</a>
+              </div>
+            </div>
+            <div id="panel-normal" role="tabpanel" aria-labelledby="tab-normal" hidden>
+              <div class="tab-panel-inner">
+                <p>普通模式展示完整三栏：左侧账号栏支持上下拖动重排，中间会话列表支持自由拖拽调宽并显示群聊、私聊与 Bot 分类。</p>
+                <a class="link" href="#features">查看本地加密与协作细节</a>
+              </div>
+            </div>
+            <div id="panel-bot" role="tabpanel" aria-labelledby="tab-bot" hidden>
+              <div class="tab-panel-inner">
+                <p>在设置中管理常用机器人、按需选择仅响应提及或全部消息，并在私聊窗口通过「增加话题」同时跟进多项讨论。</p>
+                <a class="link" href="#features">查看本地加密与协作细节</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="span-6 start-7 stack-5">
+          <div class="frame frame--split">
+            <img id="screen-compact" class="frame__img" src="assets/client/demo-compact.webp" srcset="assets/client/demo-compact-720.webp 720w, assets/client/demo-compact.webp 1260w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 724px, 900px" alt="灵可紧凑布局实机截图：左栏收纳会话头像与账号底栏，主区显示合并转发消息" width="1260" height="840" loading="lazy" decoding="async">
+            <img id="screen-normal" class="frame__img" src="assets/client/demo-normal.webp" srcset="assets/client/demo-normal-720.webp 720w, assets/client/demo-normal.webp 1260w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 724px, 900px" alt="灵可普通布局实机截图：三栏显示账号栏、会话列表与群聊对话区" width="1260" height="840" loading="lazy" decoding="async" hidden>
+            <img id="screen-bot" class="frame__img" src="assets/client/demo-bot.webp" srcset="assets/client/demo-bot-720.webp 720w, assets/client/demo-bot.webp 1260w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 724px, 900px" alt="灵可机器人私聊实机截图：支持富文本格式展示与多话题入口" width="1260" height="840" loading="lazy" decoding="async" hidden>
+          </div>
+          <ul class="layouts-facts">
+            <li><strong>无感拖拽切换：</strong>将普通会话栏向左拖过 100&nbsp;pt 松手即可进入紧凑布局，右拉还原三栏视图。</li>
+            <li><strong>本地记忆保持：</strong>所选界面布局与左侧账号排序自动持久化，重启灵可后即时恢复。</li>
+            <li><strong>Bot 多话题并行：</strong>在机器人私聊窗口点击「增加话题」，可同时跟进多项群组与发布进度。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">本地数据安全与日常协作。<span class="muted">把消息留在自己的设备上。</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6 m-nolift">
+            <h3>多账号独立稳定在线</h3>
+            <p>Sky、Co、Meet 各账号独立保持在线，网络波动时智能暂缓重试，恢复网络后自动重连。</p>
+            <div class="panel panel--check">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--ax:24px;--ay:24px;--ay-sm:16px;--fit-max:340px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
+                  <div class="ui-checks__head">
+                    <div class="ui-title">多账号在线状态</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>4 / 4 正常</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Sky 账号实时在线</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Co 账号独立同步</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Meet 账号稳定连接</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">断网恢复自动重连</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row span-6 m-nolift">
+            <h3>本地数据加密存储</h3>
+            <p>登录凭证与聊天记录全部加密保存在你的设备本地，不上传至第三方云端，异常时也会先安全备份再恢复。</p>
+            <div class="panel" data-fx="painterly-landscape" data-fx-seed="11" data-fx-palette='{"bg":"#a3b0b6","accent":"#c49a6c"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"calm":0.2,"calmX":0.6,"calmY":0.8,"drift":0,"side":1}' style="--calm-k:0%">
+              <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:20px;--ay:24px;--ay-sm:16px">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles" data-ui-still>
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                    <div class="ui-title">本地安全</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>3 / 4 开启</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">聊天本地加密</span><span class="ui-tg__sub">仅本机安全读取</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="聊天本地加密"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">私密访问权限</span><span class="ui-tg__sub">仅当前用户可读</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="私密访问权限"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">上传第三方云端</span><span class="ui-tg__sub">关闭，留存本机</span></span>
+                      <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="上传第三方云端"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">异常自动备份</span><span class="ui-tg__sub">保护已有本地库</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="异常自动备份"><i></i></button>
+                    </li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="grid">
+          <article class="card card--row span-6 m-nolift" data-ui-loop>
+            <h3>跨账号通知与草稿保留</h3>
+            <p>每个账号每个会话保留最新通知直达，处理来信后点击「返回上一处」无缝继续编写草稿。</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-corner" style="--ax:24px;--ay:24px;--ay-sm:16px">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Co · 乔安发来转发<time>刚刚</time></span><span class="ui-note__body">回归测试已通过，点击直达消息</span></span><span class="ui-btn ui-btn--sm ui-note__btn">打开</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">A</span><span class="ui-note__text"><span class="ui-note__title">Meet · 群聊提及你<time>3m</time></span><span class="ui-note__body">定位未读会话，不丢失 Sky 草稿</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">返回上一处已就绪<time>8m</time></span><span class="ui-note__body">回到此前编写中的 Sky 草稿</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row span-6 m-nolift">
+            <h3>大文件缓存与系统分享</h3>
+            <p>单条消息支持 8&nbsp;个附件且单文件最高 300&nbsp;MB，支持 Android 与 iOS 系统分享菜单直接发送。</p>
+            <div class="panel">
+              <div class="stage stage--fade-br"><div class="at-corner wide" style="--ax:24px;--ay:24px;--w:620px">
+                <div class="ui ui-files" data-ui="files" data-ui-still data-reading="已缓存 {n} / {total} 个附件">
+                  <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>已缓存 6 / 6 个附件</span></div>
+                  <ul class="ui-files__grid">
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                      <span class="ui-file__name">季度发布计划.pdf</span>
+                      <span class="ui-file__kind">PDF · 14.2 MB</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="md" src="assets/icons/md.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                      <span class="ui-file__name">产品功能说明.md</span>
+                      <span class="ui-file__kind">文档 · 2.8 KB</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="zip" src="assets/icons/zip.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                      <span class="ui-file__name">设计稿归档.zip</span>
+                      <span class="ui-file__kind">压缩包 · 8.4 MB</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                      <span class="ui-file__name">项目周报汇总.pdf</span>
+                      <span class="ui-file__kind">PDF · 4.6 MB</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="md" src="assets/icons/md.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                      <span class="ui-file__name">会议纪要整理.md</span>
+                      <span class="ui-file__kind">文档 · 3.6 KB</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="zip" src="assets/icons/zip.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                      <span class="ui-file__name">演示素材包.zip</span>
+                      <span class="ui-file__kind">单文件最高 300 MB</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-dusk statement" id="statement" data-moment="letters-assemble" data-moment-opts='{"spread":0.85,"from":1,"to":0.22}' aria-labelledby="statement-h">
+    <div class="wrap">
+      <h2 id="statement-h" class="mo-la__type">原生多端 三号同行</h2>
+      <p class="mo-la__sub">以轻量原生体验替代同时运行多个独立客户端，将超过 3.3&nbsp;GB 内存留给文档、表格、会议与日常工作。关闭窗口仍在后台保持在线，点击托盘图标、Dock 或系统通知即可瞬间唤回。</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <div class="section-head">
+            <h2 id="faq-h">常见问题</h2>
+            <p class="muted">关于设备支持、低内存原因、本地加密与版本升级的常见解答。</p>
+          </div>
+          <img class="faq-mark" src="assets/client/lynkwork-icon-128.png" alt="灵可应用图标" width="48" height="48" loading="lazy" decoding="async">
+          <div><a class="link" href="#download">查看各平台支持范围与获取方式</a></div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="faq">
+            <div class="faq__item">
+              <h3>macOS 版灵可（Meet / Sky / Co）支持 Intel 芯片吗？</h3>
+              <p>当前 macOS 正式版仅支持搭载 Apple 芯片且系统为 macOS 14 或更新版本的 Mac，暂不支持 Intel 芯片机型。</p>
+            </div>
+            <div class="faq__item">
+              <h3>为什么同时登录 3&nbsp;个账号只占 123.7&nbsp;MB 内存？</h3>
+              <p>灵可采用专为轻量化设计的原生客户端架构，由单一客户端统一管理多个租户账号，实测仅需 2&nbsp;个进程与 123.7&nbsp;MB 内存即可让 3&nbsp;个账号同时在线。</p>
+            </div>
+            <div class="faq__item">
+              <h3>同一个租户可以登录多个账号吗？</h3>
+              <p>可以。灵可支持 Sky、Co、Meet 跨租户与同租户多账号同时在线，支持拖动左侧圆形头像栏调整顺序并在本机持久保存。</p>
+            </div>
+            <div class="faq__item">
+              <h3>本地聊天记录和登录凭证如何加密？</h3>
+              <p>登录凭证与本地聊天记录均经过高强度加密后保存在你的本机设备中，并受到系统级私密访问权限保护，绝不上传第三方云端。</p>
+            </div>
+            <div class="faq__item">
+              <h3>双布局如何切换？内测升级会丢失数据吗？</h3>
+              <p>通过左下角账号菜单或将普通会话栏向左拖过 100&nbsp;pt 松手即可切入紧凑布局；内测版升级至正式版会完整保留已登录账号与本地记录。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="download-h">下载灵可 26.1129.0 Beta</h2>
+        <p class="muted">首次登录需要邀请码。覆盖安装时可保留已有账号会话与本地聊天记录。</p>
+      </div>
+      <div class="grid">
+        <article class="card dl-card span-4 m-nolift">
+          <div class="dl-visual" role="img" aria-label="macOS 平台安装包与多账号窗口示意">
+            <div class="dl-visual__top">
+              <span class="ic-tile"><img data-icon="apple" src="assets/icons/apple.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+              <div>
+                <h3>macOS</h3>
+                <span class="dl-visual__meta">Apple 芯片 · macOS 14+</span>
+              </div>
+            </div>
+            <svg class="dl-visual__art" viewBox="0 0 280 96" aria-hidden="true">
+              <rect x="2" y="4" width="276" height="88" rx="10" fill="#0d1422" stroke="rgba(90,185,252,0.28)"/>
+              <circle cx="18" cy="18" r="3.5" fill="#5ab9fc"/><circle cx="30" cy="18" r="3.5" fill="#465a75"/><circle cx="42" cy="18" r="3.5" fill="#344359"/>
+              <rect x="14" y="30" width="38" height="52" rx="6" fill="#172033"/>
+              <circle cx="33" cy="44" r="7" fill="#5ab9fc"/><circle cx="33" cy="64" r="7" fill="#465a75"/>
+              <rect x="60" y="30" width="70" height="52" rx="6" fill="#131b2b"/>
+              <rect x="68" y="40" width="48" height="7" rx="3" fill="#5ab9fc" opacity="0.65"/>
+              <rect x="68" y="54" width="54" height="6" rx="3" fill="#2e3b55"/>
+              <rect x="68" y="66" width="40" height="6" rx="3" fill="#2e3b55"/>
+              <rect x="138" y="30" width="128" height="52" rx="6" fill="#151f30"/>
+              <rect x="148" y="40" width="84" height="10" rx="4" fill="#253552"/>
+              <rect x="168" y="56" width="88" height="12" rx="5" fill="#5ab9fc" opacity="0.85"/>
+            </svg>
+          </div>
+          <ul class="dl-rows">
+            <li><span>支持机型</span><span>Apple M 系列芯片</span></li>
+            <li><span>系统版本</span><span>macOS 14 及以上</span></li>
+            <li><span>安全认证</span><span>通过 Apple 公证安全检查</span></li>
+            <li><span>版本更新</span><span>应用内检查与下载，支持断点续传</span></li>
+          </ul>
+          <a class="btn btn--primary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1129.0-beta/LynkWork-beta-26.1129.0-macos-aarch64.dmg">下载 macOS DMG</a>
+        </article>
+        <article class="card dl-card span-4 m-nolift">
+          <div class="dl-visual" role="img" aria-label="Android 平台安装包与系统分享示意">
+            <div class="dl-visual__top">
+              <span class="ic-tile"><img data-icon="android" src="assets/icons/android.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+              <div>
+                <h3>Android</h3>
+                <span class="dl-visual__meta">Android 8.0 及以上</span>
+              </div>
+            </div>
+            <svg class="dl-visual__art" viewBox="0 0 280 96" aria-hidden="true">
+              <rect x="2" y="4" width="276" height="88" rx="10" fill="#0d1422" stroke="rgba(90,185,252,0.28)"/>
+              <rect x="26" y="12" width="102" height="76" rx="10" fill="#151f30" stroke="#2c3c5a"/>
+              <rect x="38" y="24" width="78" height="10" rx="4" fill="#5ab9fc" opacity="0.75"/>
+              <rect x="38" y="42" width="60" height="8" rx="4" fill="#2e3b55"/>
+              <rect x="38" y="58" width="78" height="14" rx="5" fill="#22314b"/>
+              <rect x="144" y="18" width="114" height="64" rx="8" fill="#131b2b"/>
+              <circle cx="164" cy="38" r="8" fill="#5ab9fc"/><rect x="180" y="33" width="62" height="8" rx="4" fill="#3a4c6e"/>
+              <circle cx="164" cy="62" r="8" fill="#465a75"/><rect x="180" y="57" width="48" height="8" rx="4" fill="#2e3b55"/>
+            </svg>
+          </div>
+          <ul class="dl-rows">
+            <li><span>系统版本</span><span>Android 8.0 及以上</span></li>
+            <li><span>系统分享</span><span>支持分享菜单直发 8&nbsp;文件</span></li>
+            <li><span>多账号支持</span><span>Sky、Co、Meet 同端切换</span></li>
+            <li><span>版本更新</span><span>应用内检查与下载，支持完整性校验</span></li>
+          </ul>
+          <a class="btn btn--secondary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1129.0-beta/LynkWork-beta-26.1129.0-android-arm64-v8a.apk" aria-describedby="android-beta-status">下载 Android APK</a>
+          <p class="dl-note" id="android-beta-status">Android ARM64 安装包尚未发布。</p>
+        </article>
+        <article class="card dl-card span-4 m-nolift">
+          <div class="dl-visual" role="img" aria-label="Linux 平台安装包与多窗口体验示意">
+            <div class="dl-visual__top">
+              <span class="ic-tile"><img data-icon="linux-tux" src="assets/icons/linux-tux.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+              <div>
+                <h3>Linux</h3>
+                <span class="dl-visual__meta">主流 64 位桌面环境</span>
+              </div>
+            </div>
+            <svg class="dl-visual__art" viewBox="0 0 280 96" aria-hidden="true">
+              <rect x="2" y="4" width="276" height="88" rx="10" fill="#0d1422" stroke="rgba(90,185,252,0.28)"/>
+              <rect x="14" y="14" width="252" height="16" rx="4" fill="#182336"/>
+              <rect x="22" y="19" width="44" height="6" rx="3" fill="#5ab9fc"/>
+              <rect x="14" y="36" width="84" height="48" rx="6" fill="#131b2b"/>
+              <rect x="22" y="44" width="66" height="7" rx="3" fill="#3a4c6e"/>
+              <rect x="22" y="57" width="54" height="6" rx="3" fill="#2e3b55"/>
+              <rect x="22" y="69" width="62" height="6" rx="3" fill="#2e3b55"/>
+              <rect x="106" y="36" width="160" height="48" rx="6" fill="#151f30"/>
+              <rect x="116" y="46" width="96" height="9" rx="4" fill="#283956"/>
+              <rect x="150" y="62" width="106" height="11" rx="4" fill="#5ab9fc" opacity="0.8"/>
+            </svg>
+          </div>
+          <ul class="dl-rows">
+            <li><span>支持环境</span><span>Ubuntu 24.04 等主流桌面</span></li>
+            <li><span>界面体验</span><span>轻量原生桌面窗口</span></li>
+            <li><span>文件校验</span><span>支持安装包完整性核对</span></li>
+            <li><span>升级兼容</span><span>升级保留全部本地会话</span></li>
+          </ul>
+          <a class="btn btn--secondary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1129.0-beta/LynkWork-beta-26.1129.0-linux-amd64.tar.gz" aria-describedby="linux-beta-status">下载 Linux tar.gz</a>
+          <p class="dl-note" id="linux-beta-status">Linux amd64 安装包尚未发布。</p>
+        </article>
+      </div>
+      <div class="dl-foot">
+        <p class="dl-note">macOS 仅支持 Apple 芯片机型。打开 DMG 后，将灵可拖入「应用程序」即可安装。</p>
+        <a class="link" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/tag/v26.1129.0-beta">查看 Beta 发布说明</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">下载灵可，三账号同屏在线</h2>
+        <p>macOS（Apple 芯片） · Android · Linux · 26.1129.0 Beta</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#download">下载灵可<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="footer__mark" href="#top"><img src="assets/client/lynkwork-icon-128.png" alt="" width="32" height="32" loading="lazy" decoding="async">灵可</a>
+          <p class="footer__lede">Meet、Sky、Co 原生多账号 IM 客户端。</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>轻量与体验</h3>
+          <ul>
+            <li><a href="#memory">内存实测</a></li>
+            <li><a href="#workspace">多账号并行</a></li>
+            <li><a href="#statement">原生多端</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>布局与安全</h3>
+          <ul>
+            <li><a href="#layouts">普通与紧凑布局</a></li>
+            <li><a href="#layouts">机器人话题</a></li>
+            <li><a href="#features">本地数据加密</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>下载与支持</h3>
+          <ul>
+            <li><a href="#download">三平台安装包</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>条款与隐私</h3>
+          <ul>
+            <li><a href="privacy.html">隐私说明</a></li>
+            <li><a href="terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 灵可 LynkWork &nbsp; <a href="privacy.html">隐私说明</a> &nbsp; <a href="terms.html">使用条款</a></span>
+        <div class="socials"></div>
+        <span class="credits">产品名称与图标归各自所有者所有</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+(() => {
+  const navLinks = [...document.querySelectorAll('.nav__links > .nav__item > a.nav__link[href^="#"]')];
+  const pairs = navLinks.map(a => [a, document.getElementById(a.getAttribute('href').slice(1))]).filter(([, s]) => s);
+  if (!pairs.length) return;
+  const update = () => {
+    const mid = innerHeight * 0.42;
+    let active = null;
+    for (const [, s] of pairs) {
+      const r = s.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > 80) active = s.id;
+    }
+    for (const [a, s] of pairs) {
+      if (s.id === active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  let queued = false;
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
