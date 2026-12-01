@@ -1,11 +1,11 @@
 {
   "id": "com.lynktech.workapp",
-  "version": "26.1130.0",
+  "version": "26.1201.0",
   "platforms": {
     "linux-x86_64": {
-      "url": "https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1130.0-beta/LynkWork-beta-26.1130.0-linux-x86_64.tar.gz",
-      "sha256": "b8f0133547564e293c7b2f5fc0856de466e1366a3c68ac5cb3bc48de5ede0a53",
-      "size": 30786264
+      "url": "https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1201.0-beta/LynkWork-beta-26.1201.0-linux-x86_64.tar.gz",
+      "sha256": "c1bd94549566a53f2fc9331579517c1cd227f9e6f4d75bca3e6fb3716cb3429d",
+      "size": 31243093
     }
   }
 }
