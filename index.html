@@ -453,50 +453,17 @@
   #faq .faq-mark { border-radius: 12px; border: 1px solid var(--line); }
   @media (max-width: 1023px) { #faq .faq__item { padding: 12px 0; } }
 
-  #download .dl-card { display: grid; gap: var(--s-3); align-content: start; }
+  #download .dl-card { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s-3); }
   #download .section-head { margin-bottom: var(--s-4); }
-  #download .dl-visual {
-    position: relative; overflow: hidden;
-    height: 236px; border-radius: var(--r-md);
-    background: linear-gradient(145deg, color-mix(in oklab, var(--accent) 22%, var(--bg)), color-mix(in oklab, var(--surface) 92%, var(--ink)));
-    border: 1px solid var(--line);
-    display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-4); gap: var(--s-2);
-  }
-  #download .dl-visual__top { display: flex; align-items: center; gap: var(--s-3); position: relative; z-index: 1; }
-  #download .dl-visual .ic-tile {
-    width: 44px; height: 44px; border-radius: 12px; background: #ffffff;
-    border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
-    flex: none;
-  }
-  #download .dl-visual__meta { font-family: var(--font-mono); font-size: 13px; color: #dbe6f5; font-weight: 500; }
-  #download .dl-visual__art { width: 100%; height: 116px; display: block; flex: none; }
-  #download .dl-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  #download .dl-platform { display: flex; align-items: center; gap: var(--s-3); }
+  #download .ic-tile { flex: none; width: 44px; height: 44px; background: white; border-radius: 12px; }
+  #download .dl-version { font: 13px var(--font-mono); color: var(--muted); }
+  #download .dl-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   #download .dl-rows li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; display: flex; justify-content: space-between; gap: var(--s-3); }
-  #download .dl-rows li span:first-child { color: var(--muted); }
+  #download .dl-rows li span:first-child { flex: none; color: var(--muted); }
   #download .dl-rows li span:last-child { font-variant-numeric: tabular-nums; text-align: right; }
-  #download .dl-foot {
-    margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4);
-  }
-  #download .dl-note { font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 72ch; }
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    #download .dl-card { gap: var(--s-3); }
-    #download .dl-visual { height: 128px; padding: var(--s-3); }
-    #download .dl-visual__art { height: 48px; }
-    #download .dl-rows li { padding-block: 5px; }
-    #download .dl-foot { margin-top: var(--s-3); }
-  }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    #download .dl-card { grid-column: auto / span 6; }
-    #download .dl-card:last-child { grid-column: 1 / -1; }
-    #download .dl-visual { height: 136px; padding: var(--s-3); }
-    #download .dl-visual__art { height: 54px; }
-  }
-  @media (max-width: 639px) {
-    #download { --hm: 2; }
-    #download .dl-visual { height: 152px; padding: var(--s-3); }
-    #download .dl-visual__art { height: 68px; }
-    #download .section-head { margin-bottom: var(--s-4); }
-  }
+  #download .dl-mobile { margin-top: var(--s-4); display: flex; flex-flow: row wrap; justify-content: space-between; align-items: center; gap: var(--s-3); }
+  #download .dl-mobile p { color: var(--muted); }
 
   /* Footer 与主表层保持同一平底色（严格限制整页最多 3 种平底色，消除 grounds WARN） */
   html[data-tone="dark"] #contact.footer--dark {
@@ -527,7 +494,7 @@
               <p class="t-label">日常使用</p>
               <a href="#layouts">普通与紧凑双布局切换<span>三种桌面视图对照展示</span></a>
               <a href="#faq">常见问题<span>设备兼容、多开与升级</span></a>
-              <a href="#download">下载灵可 Beta<span>macOS、Android、Linux 与 Windows 安装包</span></a>
+              <a href="#download">下载灵可 Beta<span>Windows、macOS、Linux 桌面版与 Android 手机版</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#layouts">
               <div class="panel"><img class="frame__img" src="assets/client/demo-compact-480.webp" alt="灵可紧凑布局主界面预览" width="480" height="320" loading="lazy" decoding="async" fetchpriority="low"></div>
@@ -1070,109 +1037,53 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="download-h">下载灵可 Beta</h2>
-        <p class="muted">首次登录需要邀请码。覆盖安装时可保留已有账号会话与本地聊天记录。</p>
+        <p class="muted">选择适合你设备的安装包。首次登录需要邀请码。</p>
       </div>
       <div class="grid">
         <article class="card dl-card span-4 m-nolift">
-          <div class="dl-visual" role="img" aria-label="macOS 平台安装包与多账号窗口示意">
-            <div class="dl-visual__top">
-              <span class="ic-tile"><img data-icon="apple" src="assets/icons/apple.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-              <div>
-                <h3>macOS</h3>
-                <span class="dl-visual__meta">Apple 芯片 · macOS 14+</span>
-              </div>
-            </div>
-            <svg class="dl-visual__art" viewBox="0 0 280 96" aria-hidden="true">
-              <rect x="2" y="4" width="276" height="88" rx="10" fill="#0d1422" stroke="rgba(90,185,252,0.28)"/>
-              <circle cx="18" cy="18" r="3.5" fill="#5ab9fc"/><circle cx="30" cy="18" r="3.5" fill="#465a75"/><circle cx="42" cy="18" r="3.5" fill="#344359"/>
-              <rect x="14" y="30" width="38" height="52" rx="6" fill="#172033"/>
-              <circle cx="33" cy="44" r="7" fill="#5ab9fc"/><circle cx="33" cy="64" r="7" fill="#465a75"/>
-              <rect x="60" y="30" width="70" height="52" rx="6" fill="#131b2b"/>
-              <rect x="68" y="40" width="48" height="7" rx="3" fill="#5ab9fc" opacity="0.65"/>
-              <rect x="68" y="54" width="54" height="6" rx="3" fill="#2e3b55"/>
-              <rect x="68" y="66" width="40" height="6" rx="3" fill="#2e3b55"/>
-              <rect x="138" y="30" width="128" height="52" rx="6" fill="#151f30"/>
-              <rect x="148" y="40" width="84" height="10" rx="4" fill="#253552"/>
-              <rect x="168" y="56" width="88" height="12" rx="5" fill="#5ab9fc" opacity="0.85"/>
-            </svg>
+          <div class="dl-platform">
+            <span class="ic-tile"><img src="assets/icons/demo/windows.svg" alt="" width="24" height="24"></span>
+            <div><h3>Windows</h3><p class="dl-version">26.1202.0 Beta</p></div>
           </div>
           <ul class="dl-rows">
-            <li><span>支持机型</span><span>Apple M 系列芯片</span></li>
-            <li><span>系统版本</span><span>macOS 14 及以上</span></li>
-            <li><span>安全认证</span><span>通过 Apple 公证安全检查</span></li>
-            <li><span>版本更新</span><span>应用内检查与下载，支持断点续传</span></li>
+            <li><span>适用设备</span><span>Intel 或 AMD 的 x64 电脑</span></li>
+            <li><span>安装方式</span><span>双击 EXE，按向导安装</span></li>
+            <li><span>安装权限</span><span>默认仅为当前用户安装，无需管理员权限</span></li>
           </ul>
-          <a class="btn btn--primary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1202.0-beta/LynkWork-beta-26.1202.0-macos-aarch64.dmg" aria-describedby="macos-beta-status">下载 macOS DMG</a>
-          <p class="dl-note" id="macos-beta-status">26.1202.0 Beta · macOS Apple 芯片</p>
+          <a class="btn btn--primary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1202.0-beta/LynkWork-beta-26.1202.0-windows-x86_64-setup.exe">下载 Windows EXE</a>
         </article>
         <article class="card dl-card span-4 m-nolift">
-          <div class="dl-visual" role="img" aria-label="Android 平台安装包与系统分享示意">
-            <div class="dl-visual__top">
-              <span class="ic-tile"><img data-icon="android" src="assets/icons/android.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-              <div>
-                <h3>Android</h3>
-                <span class="dl-visual__meta">Android 8.0 及以上</span>
-              </div>
-            </div>
-            <svg class="dl-visual__art" viewBox="0 0 280 96" aria-hidden="true">
-              <rect x="2" y="4" width="276" height="88" rx="10" fill="#0d1422" stroke="rgba(90,185,252,0.28)"/>
-              <rect x="26" y="12" width="102" height="76" rx="10" fill="#151f30" stroke="#2c3c5a"/>
-              <rect x="38" y="24" width="78" height="10" rx="4" fill="#5ab9fc" opacity="0.75"/>
-              <rect x="38" y="42" width="60" height="8" rx="4" fill="#2e3b55"/>
-              <rect x="38" y="58" width="78" height="14" rx="5" fill="#22314b"/>
-              <rect x="144" y="18" width="114" height="64" rx="8" fill="#131b2b"/>
-              <circle cx="164" cy="38" r="8" fill="#5ab9fc"/><rect x="180" y="33" width="62" height="8" rx="4" fill="#3a4c6e"/>
-              <circle cx="164" cy="62" r="8" fill="#465a75"/><rect x="180" y="57" width="48" height="8" rx="4" fill="#2e3b55"/>
-            </svg>
+          <div class="dl-platform">
+            <span class="ic-tile"><img src="assets/icons/apple.svg" alt="" width="24" height="24"></span>
+            <div><h3>macOS</h3><p class="dl-version">26.1202.0 Beta</p></div>
           </div>
           <ul class="dl-rows">
-            <li><span>系统版本</span><span>Android 8.0 及以上</span></li>
-            <li><span>系统分享</span><span>支持分享菜单直发 8&nbsp;文件</span></li>
-            <li><span>多账号支持</span><span>Sky、Co、Meet 同端切换</span></li>
-            <li><span>版本更新</span><span>应用内检查与下载，支持完整性校验</span></li>
+            <li><span>适用设备</span><span>搭载 Apple 芯片的 Mac</span></li>
+            <li><span>系统要求</span><span>macOS 14 或更新版本</span></li>
+            <li><span>安装方式</span><span>打开 DMG，将灵可拖入「应用程序」</span></li>
           </ul>
-          <a class="btn btn--secondary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1202.0-beta/LynkWork-beta-26.1202.0-android-arm64-v8a.apk" aria-describedby="android-beta-status">下载 Android APK</a>
-          <p class="dl-note" id="android-beta-status">26.1202.0 Beta · Android ARM64</p>
+          <a class="btn btn--primary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1202.0-beta/LynkWork-beta-26.1202.0-macos-aarch64.dmg">下载 macOS DMG</a>
         </article>
         <article class="card dl-card span-4 m-nolift">
-          <div class="dl-visual" role="img" aria-label="Linux 平台安装包与多窗口体验示意">
-            <div class="dl-visual__top">
-              <span class="ic-tile"><img data-icon="linux-tux" src="assets/icons/linux-tux.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-              <div>
-                <h3>Linux</h3>
-                <span class="dl-visual__meta">主流 64 位桌面环境</span>
-              </div>
-            </div>
-            <svg class="dl-visual__art" viewBox="0 0 280 96" aria-hidden="true">
-              <rect x="2" y="4" width="276" height="88" rx="10" fill="#0d1422" stroke="rgba(90,185,252,0.28)"/>
-              <rect x="14" y="14" width="252" height="16" rx="4" fill="#182336"/>
-              <rect x="22" y="19" width="44" height="6" rx="3" fill="#5ab9fc"/>
-              <rect x="14" y="36" width="84" height="48" rx="6" fill="#131b2b"/>
-              <rect x="22" y="44" width="66" height="7" rx="3" fill="#3a4c6e"/>
-              <rect x="22" y="57" width="54" height="6" rx="3" fill="#2e3b55"/>
-              <rect x="22" y="69" width="62" height="6" rx="3" fill="#2e3b55"/>
-              <rect x="106" y="36" width="160" height="48" rx="6" fill="#151f30"/>
-              <rect x="116" y="46" width="96" height="9" rx="4" fill="#283956"/>
-              <rect x="150" y="62" width="106" height="11" rx="4" fill="#5ab9fc" opacity="0.8"/>
-            </svg>
+          <div class="dl-platform">
+            <span class="ic-tile"><img src="assets/icons/linux-tux.svg" alt="" width="24" height="24"></span>
+            <div><h3>Linux</h3><p class="dl-version">26.1202.0 Beta</p></div>
           </div>
           <ul class="dl-rows">
-            <li><span>支持环境</span><span>Ubuntu 24.04 等主流桌面</span></li>
-            <li><span>界面体验</span><span>轻量原生桌面窗口</span></li>
-            <li><span>文件校验</span><span>支持安装包完整性核对</span></li>
-            <li><span>升级兼容</span><span>升级保留全部本地会话</span></li>
+            <li><span>构建环境</span><span>Ubuntu 24.04（amd64）</span></li>
+            <li><span>运行依赖</span><span>GTK 4.14+、WebKitGTK 6.0</span></li>
+            <li><span>安装方式</span><span>解压后运行目录中的 LynkWork</span></li>
           </ul>
-          <a class="btn btn--secondary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1202.0-beta/LynkWork-beta-26.1202.0-linux-amd64.tar.gz" aria-describedby="linux-beta-status">下载 Linux tar.gz</a>
-          <p class="dl-note" id="linux-beta-status">26.1202.0 Beta · Linux x86_64（amd64）</p>
+          <a class="btn btn--primary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1202.0-beta/LynkWork-beta-26.1202.0-linux-amd64.tar.gz">下载 Linux tar.gz</a>
         </article>
       </div>
-      <div class="dl-foot">
-        <p class="dl-note">macOS 仅支持 Apple 芯片机型。打开 DMG 后，将灵可拖入「应用程序」即可安装。</p>
-        <div>
-          <a class="btn btn--secondary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1202.0-beta/LynkWork-beta-26.1202.0-windows-x86_64-setup.exe" aria-describedby="windows-release-note">下载 Windows 安装包（.exe）</a>
-          <p class="dl-note" id="windows-release-note">26.1202.0 Beta · Windows x86_64</p>
+      <article class="card dl-mobile m-nolift">
+        <div class="dl-platform">
+          <span class="ic-tile"><img src="assets/icons/android.svg" alt="" width="24" height="24"></span>
+          <div><h3>Android 手机版</h3><p id="android-beta-status">26.1202.0 Beta · Android 8.0 及以上的 ARM64 设备</p></div>
         </div>
-      </div>
+        <a class="btn btn--secondary" href="https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1202.0-beta/LynkWork-beta-26.1202.0-android-arm64-v8a.apk" aria-describedby="android-beta-status">下载 Android APK</a>
+      </article>
     </div>
   </section>
 </main>
@@ -1182,7 +1093,7 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">下载灵可，三账号同屏在线</h2>
-        <p>macOS（Apple 芯片） · Android · Linux · Windows x86_64</p>
+        <p>Windows · macOS（Apple 芯片） · Linux · Android</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#download">下载灵可<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
