@@ -1,9 +1,9 @@
 {
   "app_id": "com.lynktech.workapp",
   "platform": "macos-arm64",
-  "version": "26.1203.0",
-  "build": 7,
-  "url": "https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1203.0-beta/LynkWork-beta-26.1203.0-macos-aarch64.dmg",
-  "size": 26408623,
-  "sha256": "b4dda0408d569a1af08ab8f818b8551581a42f797f3a28ba822917e37a106b95"
+  "version": "26.1204.1",
+  "build": 9,
+  "url": "https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1204.1-beta/LynkWork-beta-26.1204.1-macos-aarch64.dmg",
+  "size": 26831160,
+  "sha256": "abfabbd6b04ce25787bc47d47b7f19f04d3b1fc2eb6c523de91076aca58ee48b"
 }
