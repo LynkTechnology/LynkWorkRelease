@@ -1,9 +1,9 @@
 {
   "app_id": "com.lynktech.workapp",
   "platform": "android-arm64",
-  "version": "26.1205.0",
-  "build": 11,
-  "url": "https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1205.0-beta/LynkWork-beta-26.1205.0-android-arm64-v8a.apk",
-  "size": 23798438,
-  "sha256": "d63978877152166166dd27654c56ebc283f58f905afaf41f70fdf25bf0d40e57"
+  "version": "26.1206.0",
+  "build": 12,
+  "url": "https://github.com/LynkTechnology/LynkWorkRelease/releases/download/v26.1206.0-beta/LynkWork-beta-26.1206.0-android-arm64-v8a.apk",
+  "size": 24003238,
+  "sha256": "401786f327a4e4b00bf9988ce07b62b07e32c31615d17a9f5946bb1ef19bcb80"
 }
